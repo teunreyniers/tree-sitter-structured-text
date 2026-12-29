@@ -3730,6 +3730,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 7:
       if (lookahead == ')') ADVANCE(259);
+      if (lookahead == '*') ADVANCE(7);
       if (lookahead != 0) ADVANCE(10);
       END_STATE();
     case 8:
@@ -4126,6 +4127,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
     case 82:
       ACCEPT_TOKEN(aux_sym_pragma_token1);
       if (lookahead == ')') ADVANCE(86);
+      if (lookahead == '*') ADVANCE(82);
       if (lookahead == '}') ADVANCE(10);
       if (lookahead != 0) ADVANCE(84);
       END_STATE();

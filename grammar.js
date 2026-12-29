@@ -1122,11 +1122,13 @@ export default grammar({
         caseInsensitive("end_repeat")
       ),
 
+    // A run of asterisks is matched whole, so that a block comment also closes
+    // when it ends in several, as in `(**** Title ****)`.
     comment: ($) =>
       token(
         choice(
           seq("//", /.*/),
-          seq("(*", repeat(choice(/[^*]/, seq("*", /[^)]/))), "*)")
+          seq("(*", repeat(choice(/[^*]/, /\*+[^*)]/)), /\*+\)/)
         )
       ),
   },

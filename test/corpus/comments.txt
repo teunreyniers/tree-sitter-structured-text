@@ -136,3 +136,45 @@ var := expr;
     (assignment
       identifier: (identifier)
       expression: (identifier))))
+
+==================
+Banner comment closed by several asterisks
+==================
+
+(**** Banner ****)
+(*****************)
+(* Two asterisks at the end **)
+value := expr;
+(* A later comment *)
+
+---
+
+(source
+  (comment)
+  (comment)
+  (comment)
+  (block
+    (assignment
+      identifier: (identifier)
+      expression: (identifier)))
+  (comment))
+
+==================
+Shortest block comments
+==================
+
+(**)
+(***)
+value := expr;
+(* A later comment *)
+
+---
+
+(source
+  (comment)
+  (comment)
+  (block
+    (assignment
+      identifier: (identifier)
+      expression: (identifier)))
+  (comment))
